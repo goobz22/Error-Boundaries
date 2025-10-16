@@ -1,0 +1,196 @@
+{
+  "concepts": [
+    {
+      "id": "game",
+      "type": "core_concept",
+      "category": "game_design",
+      "description": "The top-level container for all game elements. A game consists of multiple levels, systems, and rules that create an interactive experience for the player. It defines the overall scope, genre, and mechanics that govern gameplay.",
+      "related_to": ["level", "player", "game_state", "game_loop", "scene"],
+      "required_components": ["Game", "GameState", "GameLoop"],
+      "example": {
+        "name": "Error Boundaries",
+        "genre": "puzzle-adventure",
+        "target_platform": "desktop",
+        "initial_level": "tutorial_1"
+      }
+    },
+    {
+      "id": "level",
+      "type": "core_concept",
+      "category": "game_design",
+      "description": "A discrete playable area or stage within a game. Levels contain enemies, objectives, terrain, and other interactive elements. They serve as the primary unit of game progression and can be designed linearly or as open worlds.",
+      "related_to": ["game", "player", "objective", "scene", "spawn_point"],
+      "required_components": ["Level", "Scene", "EntityManager"],
+      "example": {
+        "id": "level_1",
+        "name": "The Corrupted Archive",
+        "objectives": ["find_data_fragments", "defeat_guardian"],
+        "spawn_point": {"x": 100, "y": 200},
+        "max_time": 600
+      }
+    },
+    {
+      "id": "player",
+      "type": "core_concept",
+      "category": "game_design",
+      "description": "The controllable character or entity that the user interacts with. The player has attributes like health, position, inventory, and abilities. It serves as the primary interface between the user and the game world.",
+      "related_to": ["game", "level", "input", "inventory", "health", "character"],
+      "required_components": ["Player", "Transform", "Health", "Inventory", "InputController"],
+      "example": {
+        "name": "Debug_User_01",
+        "starting_health": 100,
+        "starting_position": {"x": 100, "y": 200},
+        "abilities": ["jump", "dash", "hack"],
+        "inventory_size": 20
+      }
+    },
+    {
+      "id": "score",
+      "type": "metric",
+      "category": "game_design",
+      "description": "A numerical value representing player performance, achievements, or progress. Scores can be accumulated through various actions like defeating enemies, collecting items, or completing objectives. They provide feedback and motivation for players.",
+      "related_to": ["player", "objective", "achievement", "leaderboard"],
+      "required_components": ["ScoreManager", "ScoreEvent"],
+      "example": {
+        "current_score": 15000,
+        "high_score": 22500,
+        "score_multiplier": 2.5,
+        "scoring_rules": {
+          "enemy_defeat": 100,
+          "objective_complete": 500,
+          "time_bonus": 1000
+        }
+      }
+    },
+    {
+      "id": "win_condition",
+      "type": "rule",
+      "category": "game_design",
+      "description": "The specific criteria that must be met for a player to successfully complete a level or the entire game. Win conditions can be simple (reach the end) or complex (collect all items AND defeat all enemies within time limit).",
+      "related_to": ["level", "objective", "game_state", "lose_condition"],
+      "required_components": ["WinCondition", "ConditionChecker"],
+      "example": {
+        "type": "all_objectives_complete",
+        "required_objectives": ["objective_1", "objective_2", "boss_defeated"],
+        "optional_requirements": {
+          "min_score": 10000,
+          "max_deaths": 3
+        }
+      }
+    },
+    {
+      "id": "lose_condition",
+      "type": "rule",
+      "category": "game_design",
+      "description": "The specific criteria that result in player failure for a level or game. Common lose conditions include player death, time expiration, or failure to protect an objective. They create tension and challenge.",
+      "related_to": ["level", "player", "health", "game_state", "win_condition"],
+      "required_components": ["LoseCondition", "ConditionChecker"],
+      "example": {
+        "type": "multiple",
+        "conditions": [
+          {"type": "player_health_zero"},
+          {"type": "time_expired", "max_time": 600},
+          {"type": "critical_objective_failed", "objective": "protect_core"}
+        ]
+      }
+    },
+    {
+      "id": "game_state",
+      "type": "system",
+      "category": "game_design",
+      "description": "The current status of all game elements at any given moment. Game state includes player position, health, inventory, active enemies, level progress, and more. It can be saved, loaded, and synchronized across systems.",
+      "related_to": ["game", "save_system", "player", "level"],
+      "required_components": ["GameState", "StateManager"],
+      "example": {
+        "current_level": "level_3",
+        "player_state": {
+          "health": 75,
+          "position": {"x": 450, "y": 300},
+          "inventory": ["key_red", "potion_health"]
+        },
+        "level_state": {
+          "enemies_defeated": 12,
+          "objectives_completed": ["objective_1"]
+        },
+        "play_time": 3600
+      }
+    },
+    {
+      "id": "game_loop",
+      "type": "system",
+      "category": "game_design",
+      "description": "The continuous cycle of input processing, game logic update, and rendering that drives game execution. Typically runs at a fixed or variable framerate (e.g., 60 FPS). The game loop is the heartbeat of the game engine.",
+      "related_to": ["game", "update", "render", "delta_time"],
+      "required_components": ["GameLoop", "Timer", "UpdateManager"],
+      "example": {
+        "target_fps": 60,
+        "update_mode": "fixed_timestep",
+        "fixed_timestep": 0.016667,
+        "max_frame_skip": 5
+      }
+    },
+    {
+      "id": "scene",
+      "type": "container",
+      "category": "game_design",
+      "description": "A collection of game objects and systems that represent a specific game screen or state. Scenes can be levels, menus, cutscenes, or other distinct game modes. Scene management allows for organizing and transitioning between different parts of the game.",
+      "related_to": ["level", "game", "entity", "scene_manager"],
+      "required_components": ["Scene", "SceneManager", "EntityManager"],
+      "example": {
+        "id": "main_menu",
+        "type": "menu",
+        "entities": ["title_text", "start_button", "options_button", "quit_button"],
+        "background_music": "menu_theme.ogg"
+      }
+    },
+    {
+      "id": "difficulty",
+      "type": "configuration",
+      "category": "game_design",
+      "description": "A setting that adjusts game challenge to match player skill level. Difficulty can affect enemy health, damage, AI intelligence, resource availability, and other parameters. It ensures accessibility for different player skill levels.",
+      "related_to": ["game", "enemy", "player", "balance"],
+      "required_components": ["DifficultyManager", "DifficultySettings"],
+      "example": {
+        "level": "hard",
+        "modifiers": {
+          "enemy_health_multiplier": 1.5,
+          "enemy_damage_multiplier": 1.3,
+          "player_damage_multiplier": 0.8,
+          "resource_spawn_rate": 0.7
+        }
+      }
+    },
+    {
+      "id": "checkpoint",
+      "type": "game_mechanic",
+      "category": "game_design",
+      "description": "A marker or location where game progress is automatically saved. When a player dies or fails, they respawn at the last checkpoint rather than restarting the entire level. Checkpoints reduce frustration and encourage experimentation.",
+      "related_to": ["level", "save_system", "spawn_point", "game_state"],
+      "required_components": ["Checkpoint", "SaveSystem"],
+      "example": {
+        "id": "checkpoint_3",
+        "position": {"x": 800, "y": 400},
+        "activated": true,
+        "saves_inventory": true,
+        "saves_abilities": true
+      }
+    },
+    {
+      "id": "tutorial",
+      "type": "game_mechanic",
+      "category": "game_design",
+      "description": "An instructional section that teaches players game mechanics, controls, and strategies. Tutorials can be explicit (dedicated teaching levels) or implicit (gradual introduction of mechanics). Good tutorials are essential for player onboarding.",
+      "related_to": ["level", "player", "ui", "game"],
+      "required_components": ["Tutorial", "TutorialStep", "UIPrompt"],
+      "example": {
+        "id": "movement_tutorial",
+        "steps": [
+          {"instruction": "Press WASD to move", "requirement": "move_distance_10"},
+          {"instruction": "Press SPACE to jump", "requirement": "jump_3_times"},
+          {"instruction": "Press SHIFT to dash", "requirement": "dash_once"}
+        ],
+        "skippable": true
+      }
+    }
+  ]
+}

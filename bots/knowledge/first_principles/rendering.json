@@ -1,0 +1,219 @@
+{
+  "concepts": [
+    {
+      "id": "sprite",
+      "type": "visual_element",
+      "category": "rendering",
+      "description": "A 2D image or animated sequence used to represent game objects. Sprites can be static or contain multiple frames for animation. They are the fundamental building blocks of 2D game graphics and are rendered to the screen at specific positions.",
+      "related_to": ["texture", "animation", "render", "entity"],
+      "required_components": ["Sprite", "Transform", "Renderer"],
+      "example": {
+        "texture_path": "assets/sprites/player_idle.png",
+        "frame_count": 4,
+        "frame_width": 32,
+        "frame_height": 32,
+        "origin": {"x": 16, "y": 16},
+        "scale": {"x": 2, "y": 2}
+      }
+    },
+    {
+      "id": "texture",
+      "type": "resource",
+      "category": "rendering",
+      "description": "An image file loaded into memory for use in rendering. Textures can be used for sprites, backgrounds, UI elements, and more. They are typically loaded once and reused multiple times. Texture management is critical for performance.",
+      "related_to": ["sprite", "render", "asset", "material"],
+      "required_components": ["Texture", "TextureManager", "ResourceLoader"],
+      "example": {
+        "id": "player_texture",
+        "path": "assets/textures/player_spritesheet.png",
+        "width": 512,
+        "height": 256,
+        "format": "RGBA",
+        "filtering": "nearest",
+        "wrapping": "clamp"
+      }
+    },
+    {
+      "id": "layer",
+      "type": "rendering_concept",
+      "category": "rendering",
+      "description": "A rendering depth level that determines draw order. Lower layers are drawn first (background), higher layers are drawn last (foreground). Layers allow for proper visual composition and parallax effects. Common layers include background, terrain, entities, UI.",
+      "related_to": ["render", "camera", "sprite", "z_index"],
+      "required_components": ["Layer", "LayerManager", "RenderQueue"],
+      "example": {
+        "id": "entities_layer",
+        "z_index": 100,
+        "visible": true,
+        "parallax_factor": 1.0,
+        "entities": ["player", "enemy_1", "enemy_2", "npc_1"]
+      }
+    },
+    {
+      "id": "camera",
+      "type": "rendering_system",
+      "category": "rendering",
+      "description": "The viewpoint from which the game world is rendered. The camera defines what portion of the game world is visible on screen. It can move, zoom, rotate, and follow targets. Camera behavior significantly affects game feel.",
+      "related_to": ["viewport", "render", "player", "scene"],
+      "required_components": ["Camera", "Transform", "CameraController"],
+      "example": {
+        "position": {"x": 400, "y": 300},
+        "zoom": 1.5,
+        "rotation": 0,
+        "follow_target": "player",
+        "follow_smoothing": 0.1,
+        "bounds": {"min_x": 0, "min_y": 0, "max_x": 2000, "max_y": 1500}
+      }
+    },
+    {
+      "id": "viewport",
+      "type": "rendering_concept",
+      "category": "rendering",
+      "description": "The visible area of the game world displayed on screen. The viewport dimensions determine the aspect ratio and resolution. Multiple viewports can be used for split-screen or picture-in-picture effects.",
+      "related_to": ["camera", "render", "screen", "resolution"],
+      "required_components": ["Viewport", "RenderTarget"],
+      "example": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "aspect_ratio": 1.777778,
+        "pixel_perfect": false
+      }
+    },
+    {
+      "id": "particle",
+      "type": "visual_effect",
+      "category": "rendering",
+      "description": "A small, simple graphic element used in large quantities to create visual effects like fire, smoke, explosions, magic, rain, or debris. Particle systems manage the lifecycle, movement, and appearance of many particles efficiently.",
+      "related_to": ["particle_system", "effect", "render", "sprite"],
+      "required_components": ["Particle", "ParticleSystem", "ParticleEmitter"],
+      "example": {
+        "texture": "particle_dot.png",
+        "position": {"x": 500, "y": 300},
+        "velocity": {"x": 10, "y": -20},
+        "lifetime": 2.0,
+        "size": 8,
+        "color": {"r": 255, "g": 100, "b": 0, "a": 255},
+        "fade_out": true
+      }
+    },
+    {
+      "id": "animation",
+      "type": "visual_element",
+      "category": "rendering",
+      "description": "A sequence of images or transformations displayed over time to create the illusion of movement. Animations can be frame-based (sprite sheets) or interpolated (tweens). They bring game objects to life and provide visual feedback.",
+      "related_to": ["sprite", "animator", "frame", "tween"],
+      "required_components": ["Animation", "Animator", "AnimationController"],
+      "example": {
+        "id": "player_run",
+        "frames": [0, 1, 2, 3, 4, 5],
+        "frame_duration": 0.1,
+        "loop": true,
+        "next_animation": null
+      }
+    },
+    {
+      "id": "shader",
+      "type": "rendering_program",
+      "category": "rendering",
+      "description": "A program that runs on the GPU to control how pixels are rendered. Shaders enable advanced visual effects like lighting, shadows, post-processing, distortion, and color grading. They are essential for modern graphics.",
+      "related_to": ["render", "material", "effect", "gpu"],
+      "required_components": ["Shader", "ShaderProgram", "Material"],
+      "example": {
+        "id": "glitch_shader",
+        "vertex_shader": "shaders/glitch.vert",
+        "fragment_shader": "shaders/glitch.frag",
+        "uniforms": {
+          "time": 0.0,
+          "intensity": 0.5,
+          "color_shift": 0.3
+        }
+      }
+    },
+    {
+      "id": "render_target",
+      "type": "rendering_concept",
+      "category": "rendering",
+      "description": "A destination for rendering output, which can be the screen or an off-screen texture. Render targets enable post-processing effects, mirrors, minimaps, and other advanced rendering techniques by allowing multiple rendering passes.",
+      "related_to": ["render", "texture", "framebuffer", "post_process"],
+      "required_components": ["RenderTarget", "Framebuffer", "RenderTexture"],
+      "example": {
+        "id": "post_process_target",
+        "width": 1920,
+        "height": 1080,
+        "format": "RGBA8",
+        "depth_buffer": true,
+        "stencil_buffer": false
+      }
+    },
+    {
+      "id": "culling",
+      "type": "optimization",
+      "category": "rendering",
+      "description": "The process of excluding objects outside the camera view from rendering calculations. Culling dramatically improves performance by only rendering visible objects. Common techniques include frustum culling and occlusion culling.",
+      "related_to": ["render", "camera", "optimization", "viewport"],
+      "required_components": ["CullingSystem", "BoundingBox", "Camera"],
+      "example": {
+        "technique": "frustum_culling",
+        "margin": 50,
+        "culled_objects": 450,
+        "visible_objects": 50,
+        "performance_gain": "90% reduction"
+      }
+    },
+    {
+      "id": "lighting",
+      "type": "rendering_system",
+      "category": "rendering",
+      "description": "The simulation of light sources and their effects on the game world. Lighting can be real-time or baked, and includes ambient, directional, point, and spot lights. Good lighting creates atmosphere and guides player attention.",
+      "related_to": ["render", "shader", "shadow", "ambient"],
+      "required_components": ["Light", "LightingSystem", "Shader"],
+      "example": {
+        "id": "torch_light",
+        "type": "point",
+        "position": {"x": 300, "y": 200},
+        "color": {"r": 255, "g": 200, "b": 100},
+        "intensity": 1.5,
+        "radius": 200,
+        "cast_shadows": true
+      }
+    },
+    {
+      "id": "post_processing",
+      "type": "rendering_effect",
+      "category": "rendering",
+      "description": "Visual effects applied to the final rendered image before display. Post-processing includes bloom, blur, color correction, vignette, chromatic aberration, and more. These effects polish the visual presentation and establish mood.",
+      "related_to": ["render", "shader", "render_target", "effect"],
+      "required_components": ["PostProcessEffect", "RenderTarget", "Shader"],
+      "example": {
+        "effects": [
+          {"type": "bloom", "threshold": 0.8, "intensity": 0.5},
+          {"type": "chromatic_aberration", "strength": 0.2},
+          {"type": "vignette", "intensity": 0.3}
+        ],
+        "enabled": true
+      }
+    },
+    {
+      "id": "material",
+      "type": "rendering_resource",
+      "category": "rendering",
+      "description": "A collection of textures, shaders, and parameters that define how a surface appears when rendered. Materials control color, reflectivity, transparency, and other visual properties. They separate visual appearance from geometry.",
+      "related_to": ["texture", "shader", "render", "sprite"],
+      "required_components": ["Material", "Shader", "Texture"],
+      "example": {
+        "id": "enemy_material",
+        "shader": "standard_shader",
+        "textures": {
+          "albedo": "enemy_diffuse.png",
+          "normal": "enemy_normal.png",
+          "emission": "enemy_glow.png"
+        },
+        "properties": {
+          "color_tint": {"r": 255, "g": 0, "b": 0},
+          "emission_intensity": 2.0
+        }
+      }
+    }
+  ]
+}

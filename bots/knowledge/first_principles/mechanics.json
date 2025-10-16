@@ -1,0 +1,262 @@
+{
+  "concepts": [
+    {
+      "id": "quest",
+      "type": "gameplay_mechanic",
+      "category": "progression",
+      "description": "A structured task or mission given to the player with specific objectives and rewards. Quests drive gameplay progression, provide narrative context, and motivate player actions. They can be main story quests or optional side quests.",
+      "related_to": ["objective", "reward", "npc", "dialogue", "story"],
+      "required_components": ["Quest", "QuestManager", "Objective"],
+      "example": {
+        "id": "quest_retrieve_data",
+        "title": "Recover the Lost Archives",
+        "description": "Find and retrieve the corrupted data fragments scattered across the system.",
+        "objectives": ["find_fragment_1", "find_fragment_2", "find_fragment_3", "return_to_npc"],
+        "rewards": {"experience": 500, "items": ["key_blue"], "currency": 100},
+        "status": "active"
+      }
+    },
+    {
+      "id": "objective",
+      "type": "gameplay_mechanic",
+      "category": "progression",
+      "description": "A specific goal that must be accomplished as part of a quest or level. Objectives can be simple (reach location) or complex (defeat enemies AND collect items). Tracking objectives gives players clear direction.",
+      "related_to": ["quest", "level", "win_condition", "task"],
+      "required_components": ["Objective", "ObjectiveTracker"],
+      "example": {
+        "id": "objective_defeat_enemies",
+        "type": "defeat",
+        "description": "Defeat 10 corrupted processes",
+        "target_count": 10,
+        "current_count": 7,
+        "completed": false,
+        "optional": false
+      }
+    },
+    {
+      "id": "npc",
+      "type": "entity",
+      "category": "character",
+      "description": "Non-Player Character. An AI-controlled character that can interact with the player through dialogue, combat, trading, or quest-giving. NPCs populate the game world and make it feel alive and reactive.",
+      "related_to": ["dialogue", "quest", "ai", "character", "interaction"],
+      "required_components": ["NPC", "DialogueSystem", "AI", "Transform"],
+      "example": {
+        "id": "npc_vendor",
+        "name": "Data Merchant",
+        "position": {"x": 500, "y": 300},
+        "dialogue_tree": "merchant_greetings",
+        "services": ["shop", "quest_giver"],
+        "inventory": ["item_health_potion", "item_key_red"]
+      }
+    },
+    {
+      "id": "enemy",
+      "type": "entity",
+      "category": "combat",
+      "description": "A hostile entity that opposes the player through combat. Enemies have AI behavior, health, attacks, and often drop rewards upon defeat. They provide challenge and pacing to gameplay.",
+      "related_to": ["combat", "ai", "health", "damage", "drop", "spawn"],
+      "required_components": ["Enemy", "Health", "AI", "Combat", "Transform"],
+      "example": {
+        "id": "enemy_virus",
+        "type": "basic_melee",
+        "health": 50,
+        "max_health": 50,
+        "damage": 10,
+        "speed": 100,
+        "ai_behavior": "chase_and_attack",
+        "drops": [
+          {"item": "currency", "amount": 10, "chance": 1.0},
+          {"item": "health_pack", "amount": 1, "chance": 0.3}
+        ]
+      }
+    },
+    {
+      "id": "item",
+      "type": "gameplay_object",
+      "category": "inventory",
+      "description": "An object that can be collected, held in inventory, used, equipped, or traded. Items include consumables (potions), equipment (weapons), key items (quest objects), and resources (currency). They enable progression and customization.",
+      "related_to": ["inventory", "pickup", "use", "equip", "drop"],
+      "required_components": ["Item", "ItemData", "Inventory"],
+      "example": {
+        "id": "item_health_potion",
+        "name": "Health Restoration Packet",
+        "type": "consumable",
+        "description": "Restores 50 HP when used.",
+        "stack_size": 10,
+        "effect": {"type": "heal", "amount": 50},
+        "icon": "items/health_potion.png"
+      }
+    },
+    {
+      "id": "inventory",
+      "type": "system",
+      "category": "inventory",
+      "description": "A container that stores items collected by the player. Inventories have capacity limits and organization systems. They allow players to manage resources, equipment, and quest items. UI representation is critical for usability.",
+      "related_to": ["item", "player", "ui", "equipment"],
+      "required_components": ["Inventory", "InventoryUI", "ItemSlot"],
+      "example": {
+        "capacity": 20,
+        "items": [
+          {"item_id": "item_health_potion", "quantity": 5, "slot": 0},
+          {"item_id": "item_key_red", "quantity": 1, "slot": 1},
+          {"item_id": "weapon_sword", "quantity": 1, "slot": 2, "equipped": true}
+        ],
+        "currency": 350
+      }
+    },
+    {
+      "id": "health",
+      "type": "attribute",
+      "category": "combat",
+      "description": "A numeric value representing the vitality or life force of a character or object. When health reaches zero, the entity typically dies or is destroyed. Health can be damaged, healed, and regenerated. It's fundamental to survival mechanics.",
+      "related_to": ["player", "enemy", "damage", "heal", "death"],
+      "required_components": ["Health", "HealthBar"],
+      "example": {
+        "current": 75,
+        "maximum": 100,
+        "regeneration_rate": 0.5,
+        "regeneration_delay": 3.0,
+        "last_damage_time": 1.5,
+        "armor": 10
+      }
+    },
+    {
+      "id": "combat",
+      "type": "system",
+      "category": "combat",
+      "description": "The system governing attacks, damage, and conflicts between entities. Combat systems include melee, ranged, magic, and can be real-time or turn-based. Combat provides moment-to-moment engagement and skill expression.",
+      "related_to": ["damage", "health", "enemy", "player", "weapon", "attack"],
+      "required_components": ["CombatSystem", "Weapon", "AttackHandler"],
+      "example": {
+        "type": "real_time",
+        "player_attack": {
+          "damage": 25,
+          "cooldown": 0.5,
+          "range": 50,
+          "type": "melee"
+        },
+        "hit_detection": "collision_based",
+        "damage_types": ["physical", "digital", "corruption"]
+      }
+    },
+    {
+      "id": "damage",
+      "type": "mechanic",
+      "category": "combat",
+      "description": "The reduction of health caused by attacks, hazards, or other harmful effects. Damage can have types (physical, elemental, etc.) and be modified by armor, resistance, or vulnerabilities. Damage calculation is central to combat balance.",
+      "related_to": ["health", "combat", "attack", "armor", "resistance"],
+      "required_components": ["DamageSystem", "DamageEvent"],
+      "example": {
+        "base_damage": 30,
+        "damage_type": "corruption",
+        "critical_hit": true,
+        "critical_multiplier": 1.5,
+        "final_damage": 45,
+        "target": "player",
+        "source": "enemy_virus_elite"
+      }
+    },
+    {
+      "id": "collision",
+      "type": "physics_mechanic",
+      "category": "physics",
+      "description": "The detection and response when two or more game objects occupy the same space. Collisions trigger events, prevent movement, deal damage, or enable interactions. Collision systems use shapes like boxes, circles, or polygons.",
+      "related_to": ["physics", "entity", "trigger", "hitbox"],
+      "required_components": ["Collider", "CollisionSystem", "Rigidbody"],
+      "example": {
+        "object_a": "player",
+        "object_b": "enemy_projectile",
+        "collision_type": "overlap",
+        "collision_point": {"x": 250, "y": 180},
+        "response": "damage_player",
+        "damage": 15
+      }
+    },
+    {
+      "id": "physics",
+      "type": "system",
+      "category": "physics",
+      "description": "The simulation of physical forces and motion in the game world. Physics includes gravity, velocity, acceleration, friction, and collision response. It creates realistic or stylized movement and object interactions.",
+      "related_to": ["collision", "movement", "gravity", "rigidbody"],
+      "required_components": ["PhysicsSystem", "Rigidbody", "Collider"],
+      "example": {
+        "gravity": {"x": 0, "y": 980},
+        "fixed_timestep": 0.02,
+        "iterations": 8,
+        "collision_layers": ["player", "enemies", "terrain", "projectiles"]
+      }
+    },
+    {
+      "id": "ability",
+      "type": "gameplay_mechanic",
+      "category": "action",
+      "description": "A special action or skill that the player or NPC can perform. Abilities often have cooldowns, resource costs, and powerful effects. They add depth to gameplay and allow for player expression and strategy.",
+      "related_to": ["player", "skill", "cooldown", "resource"],
+      "required_components": ["Ability", "AbilitySystem", "Cooldown"],
+      "example": {
+        "id": "ability_dash",
+        "name": "Digital Dash",
+        "description": "Quickly dash forward, passing through enemies.",
+        "cooldown": 3.0,
+        "cooldown_remaining": 0.0,
+        "cost": {"type": "energy", "amount": 20},
+        "effect": {"type": "dash", "distance": 200, "duration": 0.2, "invulnerable": true}
+      }
+    },
+    {
+      "id": "status_effect",
+      "type": "modifier",
+      "category": "combat",
+      "description": "A temporary condition applied to an entity that modifies its attributes or behavior. Status effects include buffs (positive) like speed boost and debuffs (negative) like poison. They add tactical depth to combat and abilities.",
+      "related_to": ["combat", "ability", "health", "buff", "debuff"],
+      "required_components": ["StatusEffect", "StatusEffectManager"],
+      "example": {
+        "id": "poison",
+        "type": "debuff",
+        "name": "Corrupted",
+        "duration": 10.0,
+        "remaining_duration": 7.5,
+        "effect": {"type": "damage_over_time", "damage_per_second": 5},
+        "stacks": 2,
+        "icon": "effects/poison.png"
+      }
+    },
+    {
+      "id": "weapon",
+      "type": "equipment",
+      "category": "combat",
+      "description": "An item used to attack enemies and deal damage. Weapons have stats like damage, attack speed, range, and special effects. They can be melee (swords), ranged (guns), or magical (staves). Weapon variety creates gameplay diversity.",
+      "related_to": ["combat", "damage", "item", "equipment", "attack"],
+      "required_components": ["Weapon", "WeaponStats", "AttackPattern"],
+      "example": {
+        "id": "weapon_data_sword",
+        "name": "Corrupted Blade",
+        "type": "melee",
+        "damage": 35,
+        "attack_speed": 1.2,
+        "range": 60,
+        "special_effect": {"type": "corruption_spread", "chance": 0.25},
+        "rarity": "rare"
+      }
+    },
+    {
+      "id": "ai",
+      "type": "system",
+      "category": "behavior",
+      "description": "Artificial Intelligence controlling non-player entities. AI determines how enemies move, attack, patrol, and react to the player. Good AI creates challenging and believable opponents. AI can use state machines, behavior trees, or utility systems.",
+      "related_to": ["enemy", "npc", "behavior", "pathfinding"],
+      "required_components": ["AIController", "StateMachine", "Pathfinding"],
+      "example": {
+        "type": "state_machine",
+        "current_state": "chase",
+        "states": {
+          "idle": {"duration_max": 5.0, "next_state": "patrol"},
+          "patrol": {"waypoints": ["wp1", "wp2", "wp3"]},
+          "chase": {"speed_multiplier": 1.5, "max_distance": 500},
+          "attack": {"attack_range": 50, "cooldown": 2.0}
+        },
+        "awareness_radius": 300
+      }
+    }
+  ]
+}

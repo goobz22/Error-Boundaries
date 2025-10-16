@@ -1,0 +1,15 @@
+# Knowledge Base System Requirements
+# Install with: pip install -r requirements.txt
+
+# Vector database for semantic search
+chromadb>=0.4.0
+
+# Graph database for concept relationships
+networkx>=3.0
+
+# Numerical computing for embeddings
+numpy>=1.24.0
+
+# Optional: Better embeddings (uncomment if needed)
+# sentence-transformers>=2.2.0
+# torch>=2.0.0

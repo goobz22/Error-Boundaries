@@ -1,0 +1,254 @@
+{
+  "concepts": [
+    {
+      "id": "story",
+      "type": "narrative_element",
+      "category": "narrative",
+      "description": "The overarching narrative that gives context and meaning to gameplay. A story includes plot, setting, themes, and conflicts. It can be linear, branching, or emergent. Good stories create emotional investment and memorable experiences.",
+      "related_to": ["quest", "character", "dialogue", "cutscene", "narrative"],
+      "required_components": ["Story", "StoryManager", "StoryState"],
+      "example": {
+        "title": "The Digital Corruption",
+        "setting": "A vast computer system threatened by spreading corruption",
+        "main_conflict": "Player must debug the system before total corruption",
+        "acts": [
+          {"act": 1, "title": "Discovery", "completed": true},
+          {"act": 2, "title": "Investigation", "completed": false},
+          {"act": 3, "title": "Resolution", "completed": false}
+        ],
+        "current_chapter": "chapter_2_3"
+      }
+    },
+    {
+      "id": "dialogue",
+      "type": "narrative_mechanic",
+      "category": "narrative",
+      "description": "Conversation between characters, typically player and NPCs. Dialogue conveys story, personality, quest information, and choices. It can be linear or branching. Well-written dialogue makes characters memorable and worlds believable.",
+      "related_to": ["npc", "character", "choice", "conversation", "quest"],
+      "required_components": ["DialogueSystem", "DialogueTree", "DialogueUI"],
+      "example": {
+        "id": "dialogue_merchant_greeting",
+        "speaker": "Data Merchant",
+        "text": "Greetings, traveler. The corruption spreads faster each day. Perhaps I can help you prepare?",
+        "options": [
+          {"text": "Show me your wares.", "next": "dialogue_merchant_shop"},
+          {"text": "Tell me about the corruption.", "next": "dialogue_merchant_lore"},
+          {"text": "Goodbye.", "next": null}
+        ],
+        "conditions": {"quest_active": "quest_main_1"}
+      }
+    },
+    {
+      "id": "character",
+      "type": "narrative_element",
+      "category": "narrative",
+      "description": "A distinct individual in the game with personality, backstory, motivations, and role in the story. Characters can be player-controlled, NPCs, companions, or antagonists. Well-developed characters drive emotional engagement.",
+      "related_to": ["npc", "player", "story", "dialogue", "relationship"],
+      "required_components": ["Character", "CharacterData", "Personality"],
+      "example": {
+        "id": "char_mentor",
+        "name": "System Administrator Ada",
+        "role": "mentor",
+        "personality_traits": ["wise", "cautious", "protective"],
+        "backstory": "Former head of system security, witnessed the first corruption outbreak.",
+        "relationship_player": 75,
+        "current_location": "hub_area"
+      }
+    },
+    {
+      "id": "choice",
+      "type": "narrative_mechanic",
+      "category": "narrative",
+      "description": "A decision point where the player selects from multiple options, affecting story outcomes, character relationships, or gameplay. Choices create player agency and branching narratives. Meaningful choices have visible consequences.",
+      "related_to": ["dialogue", "consequence", "branching", "decision"],
+      "required_components": ["ChoiceSystem", "ChoiceEvent", "ConsequenceTracker"],
+      "example": {
+        "id": "choice_save_or_purge",
+        "text": "The corrupted data contains valuable information but poses a risk. What will you do?",
+        "options": [
+          {
+            "text": "Attempt to save and purge the data",
+            "difficulty": "hard",
+            "consequences": ["relationship_ada_increase", "unlock_secret_data", "risk_corruption"]
+          },
+          {
+            "text": "Delete all corrupted data immediately",
+            "difficulty": "easy",
+            "consequences": ["relationship_ada_decrease", "safe_route", "lose_information"]
+          }
+        ],
+        "time_limit": 30.0
+      }
+    },
+    {
+      "id": "consequence",
+      "type": "narrative_mechanic",
+      "category": "narrative",
+      "description": "The result or outcome of player choices and actions. Consequences can be immediate or delayed, obvious or subtle. They affect story progression, character relationships, available quests, and endings. Consequences make choices meaningful.",
+      "related_to": ["choice", "story", "quest", "relationship", "ending"],
+      "required_components": ["ConsequenceSystem", "ConsequenceTracker"],
+      "example": {
+        "trigger": "choice_save_or_purge_option_1",
+        "immediate_effects": [
+          {"type": "relationship_change", "character": "ada", "amount": 10},
+          {"type": "unlock_quest", "quest_id": "quest_hidden_truth"}
+        ],
+        "delayed_effects": [
+          {"type": "story_branch", "branch": "corruption_path", "trigger_at": "act_3"}
+        ]
+      }
+    },
+    {
+      "id": "cutscene",
+      "type": "narrative_sequence",
+      "category": "narrative",
+      "description": "A non-interactive sequence that advances the story through scripted events, dialogue, and cinematics. Cutscenes provide context, reveal plot points, and create dramatic moments. They can be skippable or essential.",
+      "related_to": ["story", "dialogue", "sequence", "cinematics"],
+      "required_components": ["Cutscene", "CutscenePlayer", "Timeline"],
+      "example": {
+        "id": "cutscene_boss_intro",
+        "duration": 15.0,
+        "skippable": true,
+        "skip_after_seconds": 3.0,
+        "events": [
+          {"time": 0.0, "type": "fade_in"},
+          {"time": 1.0, "type": "camera_pan", "target": "boss_spawn_point"},
+          {"time": 3.0, "type": "spawn_entity", "entity": "boss_guardian"},
+          {"time": 5.0, "type": "dialogue", "speaker": "boss", "text": "You shall not pass!"},
+          {"time": 12.0, "type": "camera_pan", "target": "player"},
+          {"time": 14.0, "type": "fade_out"},
+          {"time": 15.0, "type": "start_boss_fight"}
+        ]
+      }
+    },
+    {
+      "id": "relationship",
+      "type": "social_system",
+      "category": "narrative",
+      "description": "The standing or affinity between the player and NPCs. Relationships are affected by choices, quests, and interactions. High relationships unlock special content, while low relationships may create conflict. Relationships add depth to character interactions.",
+      "related_to": ["character", "npc", "choice", "dialogue", "reputation"],
+      "required_components": ["RelationshipSystem", "RelationshipTracker"],
+      "example": {
+        "character_id": "char_mentor",
+        "relationship_level": 75,
+        "status": "trusted",
+        "thresholds": {
+          "stranger": 0,
+          "acquaintance": 25,
+          "friend": 50,
+          "trusted": 75,
+          "close_ally": 90
+        },
+        "special_unlocks": ["companion_ability", "secret_quest"]
+      }
+    },
+    {
+      "id": "lore",
+      "type": "world_building",
+      "category": "narrative",
+      "description": "Background information about the game world, including history, cultures, locations, and events. Lore enriches the setting and provides context for current events. It can be delivered through dialogue, items, environment, or dedicated codex entries.",
+      "related_to": ["story", "world", "codex", "discovery"],
+      "required_components": ["LoreSystem", "LoreEntry", "Codex"],
+      "example": {
+        "id": "lore_great_crash",
+        "title": "The Great System Crash",
+        "category": "history",
+        "content": "Ten years ago, a catastrophic error corrupted 40% of the primary system. Recovery efforts continue to this day.",
+        "discovered": true,
+        "related_entries": ["lore_corruption_origin", "lore_recovery_protocol"]
+      }
+    },
+    {
+      "id": "ending",
+      "type": "narrative_conclusion",
+      "category": "narrative",
+      "description": "The conclusion of the story based on player choices, actions, and achievements. Multiple endings provide replayability and consequence to player decisions. Endings can vary from minor variations to completely different outcomes.",
+      "related_to": ["story", "choice", "consequence", "achievement"],
+      "required_components": ["EndingSystem", "EndingCondition", "EndingSequence"],
+      "example": {
+        "id": "ending_true_restoration",
+        "title": "True Restoration",
+        "unlock_conditions": {
+          "all_main_quests_complete": true,
+          "all_companions_alive": true,
+          "corruption_level": "under_10_percent",
+          "secret_data_obtained": true
+        },
+        "unlocked": false,
+        "rarity": "rare"
+      }
+    },
+    {
+      "id": "codex",
+      "type": "information_system",
+      "category": "narrative",
+      "description": "A collection of lore entries, character bios, bestiary information, and world details. The codex serves as an in-game encyclopedia that players can reference. It's typically populated as players discover new things.",
+      "related_to": ["lore", "character", "discovery", "ui"],
+      "required_components": ["Codex", "CodexEntry", "CodexUI"],
+      "example": {
+        "categories": [
+          {"name": "Characters", "entries": 12, "discovered": 8},
+          {"name": "Locations", "entries": 20, "discovered": 15},
+          {"name": "Enemies", "entries": 25, "discovered": 18},
+          {"name": "Lore", "entries": 30, "discovered": 10}
+        ],
+        "completion_percentage": 63.0
+      }
+    },
+    {
+      "id": "faction",
+      "type": "social_group",
+      "category": "narrative",
+      "description": "An organized group within the game world with its own goals, beliefs, and members. Factions can be allies, enemies, or neutral. Player reputation with factions affects available quests, prices, and interactions. Faction systems add political depth.",
+      "related_to": ["reputation", "quest", "character", "story"],
+      "required_components": ["Faction", "FactionSystem", "ReputationTracker"],
+      "example": {
+        "id": "faction_security_guild",
+        "name": "System Security Guild",
+        "description": "An organization dedicated to protecting the system from corruption and threats.",
+        "player_reputation": 500,
+        "reputation_level": "honored",
+        "available_quests": ["quest_guild_patrol", "quest_guild_investigation"],
+        "faction_rewards": ["discount_security_items", "access_guild_hall"]
+      }
+    },
+    {
+      "id": "memory",
+      "type": "collectible",
+      "category": "narrative",
+      "description": "A special collectible that contains story fragments, flashbacks, or character memories. Memories provide narrative depth and backstory outside the main plot. They reward exploration and create a richer understanding of the world and characters.",
+      "related_to": ["collectible", "story", "lore", "flashback"],
+      "required_components": ["Memory", "MemorySystem", "MemoryViewer"],
+      "example": {
+        "id": "memory_ada_origin",
+        "title": "Ada's First Day",
+        "category": "character_backstory",
+        "location_found": "abandoned_server_room",
+        "content": "A recording of Ada's first day as system administrator, before the corruption began.",
+        "viewed": false,
+        "rewards": {"experience": 50, "codex_unlock": "lore_pre_corruption_era"}
+      }
+    },
+    {
+      "id": "theme",
+      "type": "narrative_concept",
+      "category": "narrative",
+      "description": "The underlying message, idea, or concept explored through the story. Themes give depth and meaning to narrative events. Common themes include redemption, sacrifice, identity, and corruption. Strong themes create cohesive and impactful stories.",
+      "related_to": ["story", "character", "message"],
+      "required_components": ["Story", "NarrativeDesign"],
+      "example": {
+        "primary_theme": "The cost of preserving order vs accepting chaos",
+        "secondary_themes": [
+          "Identity in a digital world",
+          "The value of imperfect data",
+          "Human connections in technical systems"
+        ],
+        "theme_representation": {
+          "in_story": "Choice between perfect deletion or risky recovery",
+          "in_gameplay": "Trade-offs between safe and dangerous approaches",
+          "in_characters": "NPCs representing different philosophies"
+        }
+      }
+    }
+  ]
+}
