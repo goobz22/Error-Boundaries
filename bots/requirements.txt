@@ -1,0 +1,24 @@
+# Error Boundaries Multi-Agent Bot Framework Requirements
+
+# Core async functionality (built-in to Python 3.7+)
+# asyncio - included in Python standard library
+
+# LLM Integration (optional - uncomment when ready to use)
+# langchain>=0.1.0
+# openai>=1.0.0
+# anthropic>=0.8.0
+
+# For production deployment (optional)
+# uvloop>=0.19.0  # Faster event loop
+# aiofiles>=23.0.0  # Async file I/O
+
+# Development and testing (optional)
+# pytest>=7.4.0
+# pytest-asyncio>=0.21.0
+# black>=23.0.0
+# mypy>=1.7.0
+# flake8>=6.1.0
+
+# Note: The framework is designed to work without external dependencies
+# for basic functionality. LLM integration requires langchain and an
+# LLM provider (OpenAI, Anthropic, etc.)
