@@ -1,0 +1,62 @@
+{
+  "server_name": "error-boundaries",
+  "version": "0.1.0",
+  "description": "MCP server for Error Boundaries game engine",
+
+  "tools": {
+    "prompt_game_change": {
+      "enabled": true,
+      "timeout": 60,
+      "max_prompt_length": 5000
+    },
+    "get_game_state": {
+      "enabled": true,
+      "max_entities": 100,
+      "include_components": true
+    },
+    "get_error_boundaries": {
+      "enabled": true,
+      "include_dependencies": true,
+      "health_threshold": 1.0
+    },
+    "query_knowledge_base": {
+      "enabled": true,
+      "max_results": 20,
+      "default_results": 5
+    },
+    "get_bot_status": {
+      "enabled": true,
+      "include_history": false
+    },
+    "force_spawn_error": {
+      "enabled": true,
+      "warning_level": "high",
+      "require_confirmation": false
+    }
+  },
+
+  "streaming": {
+    "enabled": true,
+    "interval": 1.0,
+    "buffer_size": 100,
+    "channels": [
+      "game_state",
+      "boundary_health",
+      "bot_status",
+      "error_events"
+    ]
+  },
+
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": null
+  },
+
+  "performance": {
+    "max_concurrent_operations": 10,
+    "operation_timeout": 120,
+    "cache_enabled": true,
+    "cache_ttl": 300
+  }
+}

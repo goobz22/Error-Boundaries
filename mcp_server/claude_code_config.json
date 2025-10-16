@@ -1,0 +1,20 @@
+{
+  "_comment": "This is a template for Claude Code MCP configuration",
+  "_instruction": "Copy this to your Claude Code config location:",
+  "_location_windows": "%APPDATA%/Claude/claude_desktop_config.json",
+  "_location_mac": "~/Library/Application Support/Claude/claude_desktop_config.json",
+  "_location_linux": "~/.config/Claude/claude_desktop_config.json",
+
+  "mcpServers": {
+    "error-boundaries": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\Matt-PC\\Documents\\Error Boundaries\\mcp_server\\server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Matt-PC\\Documents\\Error Boundaries",
+        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+      }
+    }
+  }
+}
