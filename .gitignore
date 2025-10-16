@@ -1,0 +1,286 @@
+# Error Boundaries .gitignore
+
+# ============================================================================
+# Python
+# ============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ============================================================================
+# Game-Specific
+# ============================================================================
+# Log files
+*.log
+error_boundaries.log
+
+# Save files (user-generated, don't track)
+data/saves/
+data/saves/*
+
+# User-generated game databases (don't track)
+data/games_db/
+data/utilities_db/
+
+# IMPORTANT: We DO track the knowledge base ChromaDB so users can use the
+# AI bots immediately without having to regenerate embeddings
+# data/knowledge/chroma_db/ - TRACKED (commented out)
+# data/knowledge.chromadb/ - TRACKED (commented out)
+
+# Other database files (don't track user-generated ones)
+data/game.db
+data/graph.db
+
+# Templates (keep structure but ignore generated ones)
+# Uncomment if you want to track templates:
+# !data/templates/
+
+# ============================================================================
+# IDE & Editors
+# ============================================================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# Cursor
+.cursor/
+
+# ============================================================================
+# Operating System
+# ============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ============================================================================
+# Assets (optional - uncomment to track assets)
+# ============================================================================
+# Uncomment these if you want to exclude large asset files
+# assets/audio/*.mp3
+# assets/audio/*.wav
+# assets/audio/*.ogg
+# assets/sprites/*.png
+# assets/sprites/*.jpg
+# assets/fonts/*.ttf
+
+# ============================================================================
+# Temporary Files
+# ============================================================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+nul
+
+# ============================================================================
+# API Keys & Secrets
+# ============================================================================
+# Environment variables with API keys (.env already ignored in Environments section)
+.env.local
+.env.*.local
+
+# BUT track the example file so users know what to configure
+!.env.example
+
+# Other secrets
+secrets.json
+config.local.py
+
+# MCP configuration (may contain sensitive paths)
+# Keep example but ignore actual config
+# !mcp_server/config.example.json
+
+# Claude config (contains API keys)
+claude_desktop_config.json
+
+# ============================================================================
+# Build & Deployment
+# ============================================================================
+# Executable builds
+*.exe
+*.app
+*.dmg
+
+# Packaging
+releases/
+build/
+dist/
+
+# ============================================================================
+# Miscellaneous
+# ============================================================================
+# Profiling data
+*.prof
+*.lprof
+
+# Benchmarking
+benchmarks/results/
+
+# Generated documentation
+docs/_build/
+docs/generated/
+
+# Node modules (if using any JS tooling)
+node_modules/
+
+# Git conflicts
+*.orig
+
