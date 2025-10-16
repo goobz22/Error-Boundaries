@@ -1,0 +1,73 @@
+{
+  "template_name": "player",
+  "description": "The player character - a programmer debugging the game world",
+  "components": {
+    "Transform": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scale_x": 1.0,
+      "scale_y": 1.0
+    },
+    "Renderable": {
+      "sprite_path": "assets/sprites/player.png",
+      "layer": 10,
+      "color": [255, 255, 255, 255],
+      "visible": true,
+      "flip_x": false,
+      "flip_y": false
+    },
+    "Health": {
+      "current": 100,
+      "maximum": 100,
+      "regeneration": 0.5,
+      "invulnerable": false
+    },
+    "Stats": {
+      "strength": 10,
+      "agility": 10,
+      "intelligence": 15,
+      "vitality": 12,
+      "luck": 8
+    },
+    "Experience": {
+      "level": 1,
+      "current_xp": 0,
+      "total_xp": 0,
+      "skill_points": 0
+    },
+    "Skills": {
+      "syntax_mastery": 0,
+      "logic_guru": 0,
+      "performance_wizard": 0,
+      "debugger": 0,
+      "max_skill_level": 100
+    },
+    "Inventory": {
+      "items": {},
+      "capacity": 20,
+      "gold": 100
+    },
+    "Combat": {
+      "attack_power": 15,
+      "attack_speed": 1.5,
+      "attack_range": 50,
+      "last_attack_time": 0,
+      "target_entity_id": "",
+      "can_attack": true,
+      "faction": "player"
+    },
+    "Velocity": {
+      "vx": 0,
+      "vy": 0,
+      "max_speed": 200,
+      "friction": 0.9
+    },
+    "PlayerTag": {
+      "player_name": "Player"
+    },
+    "Tags": {
+      "tags": ["player", "character", "humanoid"]
+    }
+  }
+}

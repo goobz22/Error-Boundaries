@@ -1,0 +1,99 @@
+{
+  "template_name": "npc_quest_giver",
+  "description": "A friendly NPC who gives quests to the player",
+  "components": {
+    "Transform": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scale_x": 1.0,
+      "scale_y": 1.0
+    },
+    "Renderable": {
+      "sprite_path": "assets/sprites/npcs/quest_giver.png",
+      "layer": 9,
+      "color": [255, 255, 255, 255],
+      "visible": true,
+      "flip_x": false,
+      "flip_y": false
+    },
+    "Health": {
+      "current": 100,
+      "maximum": 100,
+      "regeneration": 0,
+      "invulnerable": true
+    },
+    "QuestGiver": {
+      "quest_ids": [
+        "defeat_goblins",
+        "collect_error_logs",
+        "fix_boundary_breach"
+      ],
+      "dialogue_tree_id": "quest_giver_main",
+      "greeting": "Greetings, brave debugger! The codebase needs your help!"
+    },
+    "Dialogue": {
+      "dialogue_tree_id": "quest_giver_main",
+      "current_node_id": "root",
+      "variables": {}
+    },
+    "Tags": {
+      "tags": ["npc", "quest_giver", "friendly", "interactive"]
+    }
+  },
+  "dialogue_tree": {
+    "tree_id": "quest_giver_main",
+    "root_node_id": "root",
+    "nodes": [
+      {
+        "node_id": "root",
+        "text": "Greetings, brave debugger! The codebase is corrupted with errors. Will you help us restore order?",
+        "speaker": "Quest Giver",
+        "choices": [
+          {
+            "text": "Tell me more about these errors.",
+            "next": "explain_errors"
+          },
+          {
+            "text": "I'm ready for a quest!",
+            "next": "give_quest"
+          },
+          {
+            "text": "Not right now.",
+            "next": "goodbye"
+          }
+        ]
+      },
+      {
+        "node_id": "explain_errors",
+        "text": "The game world is breaking down. Corrupted entities spawn from error boundaries when the code fails. Only a skilled programmer can fix these bugs!",
+        "speaker": "Quest Giver",
+        "next_node": "root"
+      },
+      {
+        "node_id": "give_quest",
+        "text": "Excellent! I need you to defeat 5 corrupted goblins that have spawned near the village. Return to me when you're done.",
+        "speaker": "Quest Giver",
+        "actions": [
+          {
+            "type": "give_quest",
+            "quest_id": "defeat_goblins"
+          }
+        ],
+        "next_node": "quest_accepted"
+      },
+      {
+        "node_id": "quest_accepted",
+        "text": "May your code compile without errors, brave debugger!",
+        "speaker": "Quest Giver",
+        "next_node": null
+      },
+      {
+        "node_id": "goodbye",
+        "text": "Come back when you're ready. The bugs won't fix themselves!",
+        "speaker": "Quest Giver",
+        "next_node": null
+      }
+    ]
+  }
+}

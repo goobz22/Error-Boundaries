@@ -1,0 +1,38 @@
+{
+  "template_name": "item_health_potion",
+  "description": "A health potion that restores HP when consumed",
+  "components": {
+    "Transform": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scale_x": 0.5,
+      "scale_y": 0.5
+    },
+    "Renderable": {
+      "sprite_path": "assets/sprites/items/health_potion.png",
+      "layer": 5,
+      "color": [255, 100, 255, 255],
+      "visible": true,
+      "flip_x": false,
+      "flip_y": false
+    },
+    "Item": {
+      "item_id": "health_potion",
+      "item_name": "Health Potion",
+      "item_type": "consumable",
+      "description": "A magical potion that restores 50 HP. Tastes like cherry-flavored exceptions.",
+      "value": 25,
+      "stackable": true,
+      "max_stack": 99,
+      "effects": {
+        "heal": 50
+      }
+    },
+    "Tags": {
+      "tags": ["item", "consumable", "health", "pickup"]
+    }
+  },
+  "pickup_sound": "assets/audio/sfx/pickup_potion.wav",
+  "use_sound": "assets/audio/sfx/drink_potion.wav"
+}

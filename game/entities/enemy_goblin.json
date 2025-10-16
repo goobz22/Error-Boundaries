@@ -1,0 +1,74 @@
+{
+  "template_name": "enemy_goblin",
+  "description": "A corrupted goblin creature representing a runtime error",
+  "components": {
+    "Transform": {
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "scale_x": 1.0,
+      "scale_y": 1.0
+    },
+    "Renderable": {
+      "sprite_path": "assets/sprites/enemies/goblin.png",
+      "layer": 8,
+      "color": [255, 100, 100, 255],
+      "visible": true,
+      "flip_x": false,
+      "flip_y": false
+    },
+    "Health": {
+      "current": 50,
+      "maximum": 50,
+      "regeneration": 0,
+      "invulnerable": false
+    },
+    "Stats": {
+      "strength": 8,
+      "agility": 12,
+      "intelligence": 5,
+      "vitality": 6,
+      "luck": 5
+    },
+    "Combat": {
+      "attack_power": 10,
+      "attack_speed": 1.0,
+      "attack_range": 40,
+      "last_attack_time": 0,
+      "target_entity_id": "",
+      "can_attack": true,
+      "faction": "enemy"
+    },
+    "AI": {
+      "behavior_type": "chase",
+      "detection_range": 300,
+      "patrol_points": [],
+      "current_patrol_index": 0,
+      "target_entity_id": "",
+      "state_timer": 0
+    },
+    "Velocity": {
+      "vx": 0,
+      "vy": 0,
+      "max_speed": 150,
+      "friction": 0.85
+    },
+    "Tags": {
+      "tags": ["enemy", "goblin", "hostile", "corrupted"]
+    }
+  },
+  "loot_table": {
+    "gold": {
+      "min": 5,
+      "max": 15
+    },
+    "items": [
+      {
+        "item_id": "health_potion",
+        "chance": 0.3,
+        "quantity": 1
+      }
+    ]
+  },
+  "xp_reward": 25
+}
